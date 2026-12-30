@@ -1,0 +1,34 @@
+{
+  "name": "Affiliate Product",
+  "tagline": "Curated products and deals in one place.",
+  "accent": "#6d5dfc",
+  "instagram": "https://instagram.com/",
+  "youtube": "https://youtube.com/",
+  "saleMode": false,
+  "saleTitle": "",
+  "notice": "Product recommendations and affiliate links will appear here soon.",
+  "goatcounter": "",
+  "categories": [
+    {
+      "slug": "audio",
+      "name": "Audio"
+    },
+    {
+      "slug": "charging",
+      "name": "Charging"
+    },
+    {
+      "slug": "desk",
+      "name": "Desk setup"
+    },
+    {
+      "slug": "phone",
+      "name": "Phone gear"
+    },
+    {
+      "slug": "smart-home",
+      "name": "Smart home"
+    }
+  ],
+  "collections": []
+}
