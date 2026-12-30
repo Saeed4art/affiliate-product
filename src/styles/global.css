@@ -38,9 +38,14 @@ a { color: inherit; }
 }
 .site-header .wrap { display: flex; align-items: center; gap: 1rem; padding-block: .75rem; }
 .brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; letter-spacing: -.01em; }
-.brand::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 4px; background: var(--accent); margin-right: .45em; }
+.brand::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 4px; background: var(--accent); margin-inline-end: .45em; }
 
-.search { margin-left: auto; flex: 1; max-width: 320px; }
+.nav { display: flex; align-items: center; gap: 1rem; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--text); }
+.header-actions { display: flex; align-items: center; gap: .6rem; margin-inline-start: auto; }
+.menu-toggle { display: none; font: inherit; font-size: 1.2rem; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); }
+.search { flex: 1; max-width: 320px; }
 .search input {
   width: 100%; font: inherit; padding: .55rem .9rem; border-radius: 999px;
   border: 1px solid var(--line); background: var(--surface); color: var(--text);
@@ -92,6 +97,8 @@ a { color: inherit; }
   font-weight: 800; font-size: 2rem; color: var(--on-accent); letter-spacing: .02em;
   background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #ff6b9a));
 }
+.thumb .ph.emoji { font-size: clamp(3rem, 10vw, 5rem); font-weight: 400; }
+.summary { color: var(--muted); font-size: .9rem; line-height: 1.5; margin: .15rem 0 .35rem; }
 
 .tiles { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .tile {
@@ -137,6 +144,26 @@ a { color: inherit; }
 .chips + .chips { padding-top: 0; margin-top: -.5rem; }
 .app-hint { font-size: .9rem; color: var(--muted); margin: -.4rem 0 1rem; }
 .notice-strip { margin: 0; padding: .4rem 1rem; text-align: center; font-size: .82rem; background: var(--surface-2); color: var(--text); }
+.section { scroll-margin-top: 6rem; }
+.contact { padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.contact > p { color: var(--muted); margin-top: -.35rem; }
+.contact-form { display: grid; gap: .9rem; max-width: 640px; }
+.contact-form label { display: grid; gap: .35rem; font-weight: 600; }
+.contact-form input, .contact-form textarea {
+  width: 100%; font: inherit; padding: .65rem .75rem; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--bg); color: var(--text);
+}
+.contact-submit { width: fit-content; background: var(--accent); color: var(--on-accent); border-color: var(--accent); cursor: pointer; }
+
+@media (max-width: 680px) {
+  .site-header .wrap { flex-wrap: wrap; }
+  .header-actions { margin-inline-start: auto; }
+  .menu-toggle { display: inline-block; }
+  .nav { display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch; padding: .5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .nav.active { display: flex; }
+  .nav a { padding: .5rem; }
+  .search { max-width: 190px; }
+}
 
 /* Themes: a store picks one in settings; "classic" is the default look above. */
 [data-theme='bold'] { --radius: 22px; }

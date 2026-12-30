@@ -1,33 +1,27 @@
 {
-  "name": "Affiliate Product",
-  "tagline": "Curated products and deals in one place.",
+  "name": "منتخب مصنوعات",
+  "tagline": "روزمرہ کی ضرورتوں کے لیے پسندیدہ مصنوعات",
   "accent": "#6d5dfc",
-  "instagram": "https://instagram.com/",
-  "youtube": "https://youtube.com/",
   "saleMode": false,
   "saleTitle": "",
-  "notice": "Product recommendations and affiliate links will appear here soon.",
+  "notice": "نوٹ: خریداری کے لنکس فی الحال نمونے کے ہیں۔",
   "goatcounter": "",
   "categories": [
     {
-      "slug": "audio",
-      "name": "Audio"
+      "slug": "electronics",
+      "name": "الیکٹرانکس"
     },
     {
-      "slug": "charging",
-      "name": "Charging"
+      "slug": "fashion",
+      "name": "فیشن"
     },
     {
-      "slug": "desk",
-      "name": "Desk setup"
+      "slug": "home",
+      "name": "گھر"
     },
     {
-      "slug": "phone",
-      "name": "Phone gear"
-    },
-    {
-      "slug": "smart-home",
-      "name": "Smart home"
+      "slug": "books",
+      "name": "کتابیں"
     }
   ],
   "collections": []

@@ -1,7 +1,7 @@
-# Affiliate Product
+# منتخب مصنوعات
 
-A static affiliate storefront built from [Gearshelf Starter](https://github.com/Gearshelf/starter). Product pages and
-buy buttons are generated from `data/products.json`; GitHub Actions builds and deploys the site to GitHub Pages.
+An Urdu storefront built from [Gearshelf Starter](https://github.com/Gearshelf/starter). Product pages, category filters,
+search and buy buttons are generated from `data/products.json`; GitHub Actions builds the site for GitHub Pages.
 
 ## Publish
 
@@ -10,24 +10,28 @@ publish at `https://saeed4art.github.io/affiliate-product/`.
 
 ## Add products
 
-Add product objects to `data/products.json`. A title and at least one affiliate link are required:
+Edit `data/products.json` to update the eight sample products. Replace each `example.com` URL with your own store or
+affiliate link before sharing the site. Each product needs a title and at least one link:
 
 ```json
 {
-  "title": "Product name",
-  "summary": "A short description.",
-  "price": 2999,
-  "category": "audio",
-  "featured": true,
+  "title": "مصنوعات کا نام",
+  "summary": "مختصر تفصیل",
+  "price": 3500,
+  "category": "electronics",
+  "icon": "🎧",
   "links": {
-    "amazon": "https://amzn.to/your-link",
-    "flipkart": "https://fkrt.it/your-link"
+    "other": "https://your-store.example/product"
+  },
+  "labels": {
+    "other": "ابھی خریدیں"
   }
 }
 ```
 
 Available categories and store details are in `data/store.json`. Product images can be added to `public/images/`; use
-photos you own or have permission to use. The current catalog is empty until your products and affiliate links are added.
+photos you own or have permission to use. Set links to the appropriate `amazon`, `flipkart` or `other` merchant.
+The contact form opens the visitor's email app and addresses messages to `mutvasaeed@gmail.com`.
 
 ## Local development
 

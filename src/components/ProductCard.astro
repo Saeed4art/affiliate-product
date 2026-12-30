@@ -12,6 +12,7 @@ const price = (sale ? product.dealPriceInr : null) ?? product.priceInr;
   <ProductImage product={product} />
   <div class="body">
     <h3><a class="cover" href={href}>{product.title}</a></h3>
+    {product.summary && <p class="summary">{product.summary}</p>}
     <div class="meta">
       <Price price={product.priceInr} deal={product.dealPriceInr} sale={sale} />
       <span class="badge">{product.links.map((l) => merchantName(l.merchant)).join(' · ')}</span>

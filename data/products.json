@@ -1,1 +1,114 @@
-[]
+[
+  {
+    "slug": "wireless-headphones",
+    "title": "وائرلیس ہیڈ فون",
+    "summary": "اعلیٰ معیار کی آواز کے ساتھ بلوٹوتھ ہیڈ فون",
+    "price": 3500,
+    "category": "electronics",
+    "icon": "🎧",
+    "links": {
+      "other": "https://example.com/headphones"
+    },
+    "labels": {
+      "other": "ابھی خریدیں"
+    }
+  },
+  {
+    "slug": "smartwatch",
+    "title": "سمارٹ واچ",
+    "summary": "صحت کی نگرانی اور نوٹیفکیشنز کے ساتھ",
+    "price": 5200,
+    "category": "electronics",
+    "icon": "⌚",
+    "links": {
+      "other": "https://example.com/smartwatch"
+    },
+    "labels": {
+      "other": "ابھی خریدیں"
+    }
+  },
+  {
+    "slug": "sports-shoes",
+    "title": "کھیلوں کے جوتے",
+    "summary": "آرام دہ اور مضبوط کھیلوں کے جوتے",
+    "price": 2800,
+    "category": "fashion",
+    "icon": "👟",
+    "links": {
+      "other": "https://example.com/shoes"
+    },
+    "labels": {
+      "other": "ابھی خریدیں"
+    }
+  },
+  {
+    "slug": "backpack",
+    "title": "بیگ پیک",
+    "summary": "لپ ٹاپ اور دیگر سامان کے لیے جگہ",
+    "price": 1900,
+    "category": "fashion",
+    "icon": "🎒",
+    "links": {
+      "other": "https://example.com/backpack"
+    },
+    "labels": {
+      "other": "ابھی خریدیں"
+    }
+  },
+  {
+    "slug": "coffee-maker",
+    "title": "کافی میکر",
+    "summary": "خوشبودار کافی بنانے کے لیے آسان مشین",
+    "price": 4500,
+    "category": "home",
+    "icon": "☕",
+    "links": {
+      "other": "https://example.com/coffeemaker"
+    },
+    "labels": {
+      "other": "ابھی خریدیں"
+    }
+  },
+  {
+    "slug": "desk-lamp",
+    "title": "ڈیسک لیمپ",
+    "summary": "آنکھوں کے لیے آرام دہ روشنی",
+    "price": 1200,
+    "category": "home",
+    "icon": "💡",
+    "links": {
+      "other": "https://example.com/lamp"
+    },
+    "labels": {
+      "other": "ابھی خریدیں"
+    }
+  },
+  {
+    "slug": "javascript-book",
+    "title": "پروگرامنگ کی کتاب",
+    "summary": "JavaScript سیکھنے کے لیے بہترین کتاب",
+    "price": 1500,
+    "category": "books",
+    "icon": "📘",
+    "links": {
+      "other": "https://example.com/jsbook"
+    },
+    "labels": {
+      "other": "ابھی خریدیں"
+    }
+  },
+  {
+    "slug": "urdu-literature",
+    "title": "اردو ادب کی کتاب",
+    "summary": "کلاسیکل اردو ادب کا مجموعہ",
+    "price": 900,
+    "category": "books",
+    "icon": "📖",
+    "links": {
+      "other": "https://example.com/urdu"
+    },
+    "labels": {
+      "other": "ابھی خریدیں"
+    }
+  }
+]

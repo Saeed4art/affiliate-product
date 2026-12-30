@@ -15,13 +15,13 @@ const related = data.products.filter((p) => p.categoryId && p.categoryId === pro
 ---
 <Store title={product.title} description={product.summary}>
   <Analytics slot="head" />
-  <a class="back" href={path('/')}>← Back to {org.name}</a>
+  <a class="back" href={path('/')}>← {org.name} پر واپس جائیں</a>
   <article class="product">
     <ProductImage product={product} eager />
     <div>
       <h1>{product.title}</h1>
       {(product.priceInr != null || product.dealPriceInr != null) && (
-        <p class="price"><Price price={product.priceInr} deal={product.dealPriceInr} sale={!!org.settings.saleMode} /><small>Price when added. Tap through for today's price.</small></p>
+        <p class="price"><Price price={product.priceInr} deal={product.dealPriceInr} sale={!!org.settings.saleMode} /><small>قیمت میں تبدیلی ممکن ہے؛ تازہ قیمت دکان پر دیکھیں۔</small></p>
       )}
       <div class="buy">
         {product.links.map((l) => (
@@ -35,7 +35,7 @@ const related = data.products.filter((p) => p.categoryId && p.categoryId === pro
   </article>
   {related.length > 0 && (
     <section class="section">
-      <div class="section-head"><h2>More like this</h2><a href={path('/')}>See all</a></div>
+      <div class="section-head"><h2>اسی طرح کی مزید مصنوعات</h2><a href={path('/')}>سب دیکھیں</a></div>
       <ProductGrid products={related} />
     </section>
   )}

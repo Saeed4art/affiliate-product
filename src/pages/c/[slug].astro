@@ -15,12 +15,12 @@ const products = data.products.filter((p) => p.categoryId === category.slug);
 ---
 <Store title={category.name}>
   <Analytics slot="head" />
-  <a class="back" href={path('/')}>← Back to store</a>
+  <a class="back" href={path('/')}>← دکان پر واپس جائیں</a>
   <section class="hero"><h1>{category.name}</h1></section>
   <CategoryChips categories={data.categories} current={category.slug} />
   <PriceBands current={null} />
   <section class="section" data-results>
-    <h2 id="results-title">{products.length} products</h2>
+    <h2 id="results-title">{products.length} مصنوعات</h2>
     <ProductGrid products={products} />
     <Filter />
   </section>

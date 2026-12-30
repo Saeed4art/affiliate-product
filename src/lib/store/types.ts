@@ -58,6 +58,7 @@ export interface Product {
   priceInr: number | null;
   dealPriceInr: number | null;
   imageKey: string | null;
+  icon: string | null;
   featured: boolean;
   categoryId: string | null;
   links: ProductLink[];

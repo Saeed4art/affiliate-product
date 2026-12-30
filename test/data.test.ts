@@ -4,9 +4,11 @@ import store from '../data/store.json';
 import products from '../data/products.json';
 
 describe('parseData', () => {
-  it('loads an empty store before products are added', () => {
+  it('loads the provided Urdu catalog', () => {
     const d = parseData(store as StoreFile, products as ProductFile[]);
-    expect(d.products).toEqual([]);
+    expect(d.products).toHaveLength(8);
+    expect(d.products[0].title).toBe('وائرلیس ہیڈ فون');
+    expect(d.products[0].icon).toBe('🎧');
     expect(d.collections).toEqual([]);
   });
   it('lists every problem at once', () => {

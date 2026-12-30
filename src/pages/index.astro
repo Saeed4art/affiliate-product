@@ -27,20 +27,50 @@ const deals = org.settings.saleMode ? data.products.filter((p) => p.dealPriceInr
   {org.settings.kitsFirst && <KitTiles items={data.collections} />}
   {deals.length > 0 && (
     <section class="section" data-unfiltered>
-      <h2>{org.settings.saleTitle || 'Deals right now'}</h2>
+      <h2>{org.settings.saleTitle || 'آج کی خاص پیشکشیں'}</h2>
       <ProductGrid products={deals} />
     </section>
   )}
   {featured.length > 0 && (
     <section class="section" data-unfiltered>
-      <h2>Top picks</h2>
+      <h2>نمایاں مصنوعات</h2>
       <ProductGrid products={featured} />
     </section>
   )}
   {!org.settings.kitsFirst && <KitTiles items={data.collections} />}
-  <section class="section" data-results>
-    <h2 id="results-title">All products</h2>
+  <section class="section" id="products" data-results>
+    <h2 id="results-title">تمام مصنوعات</h2>
     <ProductGrid products={data.products} />
     <Filter />
   </section>
+  <section class="section contact" id="contact">
+    <h2>ہم سے رابطہ کریں</h2>
+    <p>پیغام بھیجنے کے لیے فارم پُر کریں۔ آپ کی ای میل ایپ کھلے گی تاکہ آپ پیغام بھیج سکیں۔</p>
+    <form class="contact-form" id="contactForm">
+      <label>
+        آپ کا نام
+        <input name="name" autocomplete="name" required />
+      </label>
+      <label>
+        ای میل
+        <input name="email" type="email" autocomplete="email" required />
+      </label>
+      <label>
+        پیغام
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+      <button class="btn contact-submit" type="submit">ای میل کے ذریعے بھیجیں</button>
+    </form>
+  </section>
 </Store>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contactForm');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    const subject = 'ویب سائٹ کے رابطہ فارم سے پیغام';
+    const body = `نام: ${fields.get('name')}\nای میل: ${fields.get('email')}\n\nپیغام:\n${fields.get('message')}`;
+    window.location.href = `mailto:mutvasaeed@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

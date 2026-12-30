@@ -4,7 +4,7 @@ import { path } from '../lib/format';
 interface Props { categories: Category[]; current?: string }
 const { categories, current } = Astro.props;
 ---
-<nav class="chips" aria-label="Categories">
-  <a class="chip" href={path('/')} aria-current={current ? undefined : 'page'}>All</a>
+<nav class="chips" id="categories" aria-label="مصنوعات کی اقسام">
+  <a class="chip" href={path('/')} aria-current={current ? undefined : 'page'}>تمام</a>
   {categories.map((c) => <a class="chip" href={path(`/c/${c.slug}`)} aria-current={current === c.slug ? 'page' : undefined}>{c.name}</a>)}
 </nav>

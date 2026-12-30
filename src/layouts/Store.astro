@@ -12,7 +12,7 @@ const q = Astro.url.searchParams.get('q') ?? '';
 const accent = org.settings.accent ?? '#6d5dfc';
 ---
 <!doctype html>
-<html lang="en">
+<html lang="ur" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,13 +26,21 @@ const accent = org.settings.accent ?? '#6d5dfc';
   <body data-theme={org.settings.theme ?? 'classic'} data-layout={org.settings.layout ?? 'grid'} style={`--accent:${accent};--on-accent:${onAccent(accent)}`}>
     <header class="site-header">
       {org.settings.notice && <p class="notice-strip">{org.settings.notice}</p>}
-      {org.settings.saleMode && <p class="sale-banner">{org.settings.saleTitle ?? 'Sale is live: check the deals'}</p>}
+      {org.settings.saleMode && <p class="sale-banner">{org.settings.saleTitle ?? 'خصوصی پیشکشیں جاری ہیں'}</p>}
       <div class="wrap">
         <a class="brand" href={path('/')}>{org.name}</a>
-        <form class="search" action={path('/')} role="search">
-          <label class="visually-hidden" for="q">Search products</label>
-          <input id="q" name="q" type="search" placeholder="Search gear" value={q} autocomplete="off" />
-        </form>
+        <nav class="nav" id="site-nav" aria-label="مرکزی نیویگیشن">
+          <a href={path('/#categories')}>اقسام</a>
+          <a href={path('/#products')}>مصنوعات</a>
+          <a href={path('/#contact')}>رابطہ</a>
+        </nav>
+        <div class="header-actions">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="مینو کھولیں">☰</button>
+          <form class="search" action={path('/')} role="search">
+            <label class="visually-hidden" for="q">مصنوعات تلاش کریں</label>
+            <input id="q" name="q" type="search" placeholder="مصنوعات تلاش کریں" value={q} autocomplete="off" />
+          </form>
+        </div>
       </div>
     </header>
     <main class="wrap">
@@ -40,9 +48,22 @@ const accent = org.settings.accent ?? '#6d5dfc';
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <p>As an Amazon Associate I earn from qualifying purchases. Flipkart links are affiliate links too. Prices are shown as of when the product was added; check the store for today's price.</p>
-        <p>© {new Date().getFullYear()} {org.name} · Store by <a href="https://github.com/Gearshelf">Gearshelf</a></p>
+        <p>خریداری سے پہلے دکان پر مصنوعات کی تفصیل اور تازہ قیمت ضرور دیکھیں۔</p>
+        <p>© {new Date().getFullYear()} {org.name} · Gearshelf کی ٹیکنالوجی سے</p>
       </div>
     </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('#menuToggle');
+      const nav = document.querySelector<HTMLElement>('#site-nav');
+      toggle?.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(expanded));
+        nav?.classList.toggle('active', expanded);
+      });
+      nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        nav.classList.remove('active');
+        toggle?.setAttribute('aria-expanded', 'false');
+      }));
+    </script>
   </body>
 </html>

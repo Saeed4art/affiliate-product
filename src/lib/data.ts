@@ -29,6 +29,7 @@ export interface ProductFile {
   featured?: boolean;
   hidden?: boolean;
   image?: string;
+  icon?: string;
   links: Partial<Record<Merchant, string>>;
   labels?: Partial<Record<Merchant, string>>;
 }
@@ -73,7 +74,7 @@ export function parseData(store: StoreFile, files: ProductFile[]): StoreData {
     if (f.hidden) return;
     products.push({
       id: slug, slug, title: f.title, summary: f.summary ?? '', body: f.body ?? '', priceInr: money(f.price), dealPriceInr: money(f.dealPrice),
-      imageKey: f.image || null, featured: !!f.featured, categoryId: f.category ?? null, links,
+      imageKey: f.image || null, icon: f.icon || null, featured: !!f.featured, categoryId: f.category ?? null, links,
     });
   });
   const bySlug = new Map(products.map((p) => [p.slug, p]));
